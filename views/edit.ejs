@@ -1,0 +1,30 @@
+<!-- views/applications/new.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Food</title>
+  </head>
+  <body>
+    <%- include('./partials/_navbar.ejs') %>
+    <h1>Edit <%= food.name%></h1>
+<form action="/users/<%= user._id %>/foods/<%= food._id %>?_method=PUT" method="POST">
+<label for="name">Name:</label>
+<input type="text" name="name" id="name" />
+  <label for="type">Type:</label>
+  <select id="type" name="type">
+    <option value="fruit">fruit</option>
+    <option value="vegtable">vegtable</option>
+    <option value="meat">meat</option>
+    <option value="dairy">dairy</option>
+    <option value="grain">grain</option>
+  </select>
+
+  <!-- Add a submit button -->
+  <button type="submit">Edit Food</button>
+</form>
+
+  </body>
+</html>
